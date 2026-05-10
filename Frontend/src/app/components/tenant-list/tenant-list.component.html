@@ -1,0 +1,28 @@
+<div style="font-family: sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Manage Tenants</h2>
+    <button (click)="openModal()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      + Register Tenant
+    </button>
+  </div>
+
+  <div style="height: 500px; width: 100%;">
+    <ag-grid-angular
+      style="width: 100%; height: 100%;"
+      [theme]="theme"
+      [columnDefs]="colDefs"
+      [rowData]="tenants()" 
+      [pagination]="true"
+      [paginationPageSize]="10"
+      [paginationPageSizeSelector]="[10, 20, 50]">
+    </ag-grid-angular>
+  </div>
+
+  @if (isModalOpen) {
+    <div class="modal-backdrop">
+      <div class="modal-content">
+        <app-tenant-create (onCancel)="closeModal()" (onSaved)="closeModal()"></app-tenant-create>
+      </div>
+    </div>
+  }
+</div>

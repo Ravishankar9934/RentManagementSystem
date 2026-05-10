@@ -1,0 +1,77 @@
+<div style="font-family: sans-serif;">
+  
+  <!-- HEADER -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Manage Rents</h2>
+    <button (click)="openModal()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+      + Add New Rent
+    </button>
+  </div>
+
+  <!-- THE FULL ADVANCED FILTER BAR -->
+  <div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-end; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); flex-wrap: wrap;">
+    
+    <!-- Text Search -->
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+      <label style="font-size: 0.85rem; font-weight: bold; color: #555;">Search</label>
+      <input type="text" [(ngModel)]="filter.searchTerm" placeholder="Property or Tenant Name" style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+
+    <!-- Status Dropdown -->
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+      <label style="font-size: 0.85rem; font-weight: bold; color: #555;">Payment Status</label>
+      <select [(ngModel)]="filter.isPaid" style="padding: 8px; width: 150px; border: 1px solid #ccc; border-radius: 4px;">
+        <option [ngValue]="null">All Statuses</option>
+        <option [ngValue]="true">Paid</option>
+        <option [ngValue]="false">Pending</option>
+      </select>
+    </div>
+
+    <!-- From Date -->
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+      <label style="font-size: 0.85rem; font-weight: bold; color: #555;">From Date</label>
+      <input type="date" [(ngModel)]="filter.fromDate" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+
+    <!-- To Date -->
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+      <label style="font-size: 0.85rem; font-weight: bold; color: #555;">To Date</label>
+      <input type="date" [(ngModel)]="filter.toDate" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+
+    <!-- Search Button & Loading Indicator -->
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 2px;">
+      <button (click)="onSearch()" style="padding: 8px 20px; cursor: pointer; background: #28a745; color: white; border: none; border-radius: 4px; font-weight: bold;">
+        Apply Filters
+      </button>
+      <span *ngIf="isLoading()" style="color: #6c757d; font-style: italic; font-size: 0.9rem;">Loading...</span>
+    </div>
+
+  </div>
+
+  <!-- AG-GRID -->
+  <div style="height: 500px; width: 100%;">
+    <ag-grid-angular
+      style="width: 100%; height: 100%;"
+      [theme]="theme"
+      [columnDefs]="colDefs"
+      [rowData]="rents()" 
+      [pagination]="true"
+      [paginationPageSize]="10"
+      [paginationPageSizeSelector]="[10, 20, 50]">
+    </ag-grid-angular>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  @if (isModalOpen) {
+    <div class="modal-backdrop">
+      <div class="modal-content">
+        <app-rent-create 
+          (onCancel)="closeModal()" 
+          (onSaved)="closeModal()">
+        </app-rent-create>
+      </div>
+    </div>
+  }
+
+</div>
