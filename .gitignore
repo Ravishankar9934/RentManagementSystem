@@ -1,0 +1,15 @@
+# .NET Core
+[Bb]in/
+[Oo]bj/
+appsettings.Development.json
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# General IDEs
+.vscode/
+.idea/
+*.suo
+*.user
